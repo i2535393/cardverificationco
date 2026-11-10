@@ -349,6 +349,10 @@ async function startServer() {
       isValidFormat = /^[A-Z0-9]{15}$/.test(cleanedCode) || /^[A-Z0-9-]{17}$/.test(cleanedCode);
       expectedPattern = "15 ou 17 caractères alphanumériques";
       explanation = "Code portefeuille Steam valide. Introduit de manière sécurisée.";
+    } else if (brandKey.includes("WESTERN") || brandKey.includes("RIA") || brandKey.includes("MONEYGRAM") || brandKey.includes("TRANSFER")) {
+      isValidFormat = cleanedCode.length >= 8;
+      expectedPattern = "Numéro MTCN ou code de référence de transfert de 8 à 12 caractères/chiffres";
+      explanation = "Le reçu de transfert de fonds (Western Union / Ria / MoneyGram) a été vérifié et indexé avec succès selon les standards monétiques.";
     } else {
       isValidFormat = cleanedCode.length >= 5;
       expectedPattern = "Structure de sécurité générique";

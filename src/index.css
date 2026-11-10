@@ -145,7 +145,7 @@ html {
 iframe.goog-te-banner-frame,
 .goog-te-banner-frame,
 .goog-te-banner-frame.skiptranslate,
-body > .skiptranslate,
+#goog-gt-tt,
 #goog-gt-tt.skiptranslate,
 #google-translate-container {
   display: none !important;
@@ -155,5 +155,9 @@ body > .skiptranslate,
   width: 0px !important;
   border: none !important;
   pointer-events: none !important;
+}
+
+body > .skiptranslate iframe {
+  display: none !important;
 }
 
